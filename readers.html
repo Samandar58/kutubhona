@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}<h1>O'quvchilar</h1>
+<form method="post" action="/readers/add"><input name="full_name" placeholder="F.I.Sh."><input name="phone" placeholder="Telefon"><input name="email" placeholder="Email"><button>+ Qo'shish</button></form>
+<table><tr><th>ID</th><th>F.I.Sh.</th><th>Telefon</th><th>Email</th></tr>
+{% for r in rows %}<tr><td>{{r.id}}</td><td>{{r.full_name}}</td><td>{{r.phone}}</td><td>{{r.email}}</td></tr>{% endfor %}</table>{% endblock %}

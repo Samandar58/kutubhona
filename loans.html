@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}<h1>Kitob berish va qaytarish</h1>
+<form method="post" action="/loans/issue"><select name="book_id">{% for b in books %}<option value="{{b.id}}">{{b.title}}</option>{% endfor %}</select>
+<select name="reader_id">{% for r in readers %}<option value="{{r.id}}">{{r.full_name}}</option>{% endfor %}</select><button>Kitob berish</button></form>
+<table><tr><th>№</th><th>Kitob</th><th>O'quvchi</th><th>Berilgan</th><th>Muddat</th><th>Holat</th></tr>
+{% for r in rows %}<tr><td>{{r.id}}</td><td>{{r.title}}</td><td>{{r.full_name}}</td><td>{{r.issued}}</td><td>{{r.due}}</td>
+<td>{% if r.returned %}<span class="green">Qaytarilgan</span>{% else %}<form method="post" action="/loans/{{r.id}}/return"><button>Qaytarish</button></form>{% endif %}</td></tr>{% endfor %}</table>{% endblock %}

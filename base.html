@@ -1,0 +1,17 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>Elektron kutubxona</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6fa;color:#222}
+nav{background:#1f3a5f;padding:14px 30px;display:flex;gap:24px;align-items:center}
+nav b{color:#fff;font-size:20px;margin-right:30px} nav a{color:#cfe0ff;text-decoration:none;font-size:15px}
+main{max-width:1000px;margin:28px auto;background:#fff;padding:26px 30px;border-radius:8px;box-shadow:0 1px 6px #0002}
+table{border-collapse:collapse;width:100%;margin-top:14px} th{background:#1f3a5f;color:#fff;text-align:left}
+th,td{padding:9px 12px;border-bottom:1px solid #dde3ee;font-size:15px}
+input,select,button{padding:8px 10px;font-size:14px;margin:3px;border:1px solid #bbb;border-radius:4px}
+button{background:#2e7d32;color:#fff;border:0;cursor:pointer} .del{background:#c62828}
+.card{display:inline-block;width:28%;background:#eaf1fb;padding:18px;margin:8px;border-radius:8px;text-align:center}
+.card h2{margin:0;font-size:34px;color:#1f3a5f}
+.msg{background:#e8f5e9;padding:8px 12px;border-radius:4px;margin-bottom:10px}
+.red{color:#c62828;font-weight:bold}.orange{color:#e65100;font-weight:bold}.green{color:#2e7d32}
+</style></head><body>
+<nav><b>📚 Elektron kutubxona</b><a href="/">Bosh sahifa</a><a href="/books">Kitoblar</a><a href="/readers">O'quvchilar</a><a href="/loans">Berish / Qaytarish</a><a href="/reminders">Eslatmalar</a></nav>
+<main>{% with m=get_flashed_messages() %}{% for x in m %}<div class="msg">{{x}}</div>{% endfor %}{% endwith %}{% block c %}{% endblock %}</main></body></html>

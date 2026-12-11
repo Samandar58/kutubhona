@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}<h1>Kitob qaytarish eslatmalari</h1><p>Hisoblash manbai: <b>{{source}}</b></p>
+<table><tr><th>O'quvchi</th><th>Kitob</th><th>Muddat</th><th>Qolgan kun</th><th>Eslatma</th></tr>
+{% for r in rows %}<tr><td>{{r.reader}}</td><td>{{r.book}}</td><td>{{r.due}}</td><td>{{r.days_left}}</td>
+<td>{% if r.message %}<span class="{{ 'red' if r.level=='overdue' else ('orange' if r.level=='soon' else 'green') }}">{{ r.message }}</span>{% elif r.days_left < 0 %}<span class="red">Muddati {{ 0 - r.days_left }} kunga o'tgan!</span>{% elif r.days_left <= 3 %}<span class="orange">{{r.days_left}} kun qoldi</span>{% else %}<span class="green">Muddat bor</span>{% endif %}</td></tr>{% endfor %}</table>{% endblock %}

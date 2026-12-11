@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block c %}<h1>Kitoblar katalogi</h1>
+<form method="get"><input name="q" value="{{q}}" placeholder="Nom yoki muallif bo'yicha qidirish"><button>Qidirish</button></form>
+<form method="post" action="/books/add"><input name="title" placeholder="Kitob nomi"><input name="author" placeholder="Muallif"><input name="isbn" placeholder="ISBN"><input name="copies" type="number" value="1" style="width:60px"><button>+ Qo'shish</button></form>
+<table><tr><th>ID</th><th>Nomi</th><th>Muallif</th><th>ISBN</th><th>Nusxa</th><th></th></tr>
+{% for r in rows %}<tr><td>{{r.id}}</td><td>{{r.title}}</td><td>{{r.author}}</td><td>{{r.isbn}}</td><td>{{r.copies}}</td><td><form method="post" action="/books/{{r.id}}/delete"><button class="del">O'chirish</button></form></td></tr>{% endfor %}</table>{% endblock %}
