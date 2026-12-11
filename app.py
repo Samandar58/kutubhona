@@ -8,7 +8,12 @@ def build(loan):
     elif d <= 3: level, text = "soon", f"Qaytarish muddatiga {d} kun qoldi."
     else:        level, text = "ok", "Muddat bor."
     return {**loan, "level": level, "message": text}
-
+@app.route('/')
+def home():
+    return """
+    <h1>Kutubhona</h1>
+    <p>Sayt muvaffaqiyatli ishga tushdi!</p>
+    """
 @app.route("/api/remind", methods=["POST"])
 def remind():
     loans = request.get_json(force=True).get("loans", [])
