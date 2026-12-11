@@ -11,9 +11,7 @@ deploy:
 runs-on: ubuntu-latest
 
 steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
-
+  - uses: actions/checkout@v4
   - name: Deploy to Render
     run: |
-      curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+      curl  -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
